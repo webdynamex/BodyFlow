@@ -17,8 +17,8 @@
 - Build → Firestore Database → Create database → Production mode → избери подходящ EU регион.
 - Build → Authentication → Sign-in method → Email/Password → Enable.
 - В Firestore → Rules публикувай съдържанието на `firestore.rules`.
-- Web app конфигурацията за `body-flow-507ed` вече е добавена в `lib/firebase/config.ts`. Публичните Vercel променливи са незадължителни и могат да я заменят.
-- Във Vercel добави `FIREBASE_PROJECT_ID=body-flow-507ed`, `FIREBASE_CLIENT_EMAIL` и `FIREBASE_PRIVATE_KEY` от служебния Admin SDK акаунт.
+- Firebase конфигурацията се чете само от `NEXT_PUBLIC_FIREBASE_*` променливите. Добави всички имена от `.env.example` във Vercel с данните от Firebase Web app.
+- Във Vercel добави `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` и `FIREBASE_PRIVATE_KEY` от служебния Admin SDK акаунт.
 - Google Analytics не се инициализира автоматично; предстои настройка на съгласие.
 - Частният Admin SDK ключ се добавя само във Vercel Environment Variables. Не го публикувай в GitHub или в клиентския код.
 
@@ -27,3 +27,4 @@
 Нужни са: окончателни услуги и цени по продължителност; кои специалисти изпълняват всяка услуга; кабинети и едновременен капацитет; работно време; почивки между посещения; правила за отказ; автоматично потвърждение или одобрение от студиото.
 
 След това ще изградим реалната наличност, защитеното записване и административния календар. Настоящият календар служи за основа на интерфейса и не показва реални свободни часове.
+
