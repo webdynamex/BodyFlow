@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All reads and writes will go through authenticated, validated server routes.
+    // Do not open access to bookings or customer contact details from the browser.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
