@@ -1,16 +1,19 @@
-import { getApps, initializeApp } from 'firebase/app';
+import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+import { firebaseConfig } from './config';
+
+export function getFirebaseApp() {
+  return getApps().some(app => app.name === '[DEFAULT]') ? getApp() : initializeApp(firebaseConfig);
+}
 
 export function getFirebaseAuth() {
-  const config = {
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  };
-  if (Object.values(config).some(value => !value)) {
-    throw new Error('Firebase Authentication is not configured.');
-  }
-  const app = getApps()[0] ?? initializeApp(config);
-  return getAuth(app);
+  return getAuth(getFirebaseApp());
 }
+
+// Firestore rules deny browser reads/writes; reservations must use validated server routes.
+export function getFirebaseDb() {
+  return getFirestore(getFirebaseApp());
+}
+
+// Analytics is intentionally not initialized here; wire it only after consent.

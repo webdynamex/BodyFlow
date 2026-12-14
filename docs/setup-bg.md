@@ -17,7 +17,9 @@
 - Build → Firestore Database → Create database → Production mode → избери подходящ EU регион.
 - Build → Authentication → Sign-in method → Email/Password → Enable.
 - В Firestore → Rules публикувай съдържанието на `firestore.rules`.
-- Изпрати Web app конфигурацията, за да свържем проекта. Публичната конфигурация не дава административен достъп.
+- Web app конфигурацията за `body-flow-507ed` вече е добавена в `lib/firebase/config.ts`. Публичните Vercel променливи са незадължителни и могат да я заменят.
+- Във Vercel добави `FIREBASE_PROJECT_ID=body-flow-507ed`, `FIREBASE_CLIENT_EMAIL` и `FIREBASE_PRIVATE_KEY` от служебния Admin SDK акаунт.
+- Google Analytics не се инициализира автоматично; предстои настройка на съгласие.
 - Частният Admin SDK ключ се добавя само във Vercel Environment Variables. Не го публикувай в GitHub или в клиентския код.
 
 ## 3. Данни от студиото
